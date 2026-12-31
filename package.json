@@ -1,0 +1,18 @@
+{
+  "name": "kisan-setu",
+  "version": "1.0.0",
+  "description": "Kisan Setu - Hyperlocal Farmer-to-Market Platform (SIH 2026 - Problem Statement SIH26033)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "backend": "npm --prefix backend start",
+    "frontend": "npm --prefix frontend run dev",
+    "dev": "npm --prefix frontend run dev",
+    "start": "node backend/index.js",
+    "build": "npm --prefix frontend run build"
+  },
+  "keywords": [
+    "smart-india-hackathon",
+    "agriculture",
+    "farmer-marketplace"
+  ]
+}

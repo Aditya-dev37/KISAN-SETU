@@ -1,0 +1,1101 @@
+{
+  "trainedAt": "2026-09-04T13:28:12.164Z",
+  "datasetRows": 737393,
+  "crops": {
+    "Potato": {
+      "commodity": "Potato",
+      "recordsTrained": 325463,
+      "baselinePrice": 1994,
+      "unit": "quintal",
+      "seasonalIndices": [
+        0.8951,
+        0.7725,
+        0.7956,
+        0.8644,
+        0.9529,
+        0.885,
+        1.1086,
+        1.1841,
+        1.1506,
+        1.162,
+        1.1741,
+        1.07
+      ],
+      "monthlyAverages": [
+        {
+          "month": "Jan",
+          "monthIndex": 1,
+          "avgPrice": 1785,
+          "seasonalFactor": 0.8951,
+          "records": 27879
+        },
+        {
+          "month": "Feb",
+          "monthIndex": 2,
+          "avgPrice": 1540,
+          "seasonalFactor": 0.7725,
+          "records": 26824
+        },
+        {
+          "month": "Mar",
+          "monthIndex": 3,
+          "avgPrice": 1586,
+          "seasonalFactor": 0.7956,
+          "records": 27545
+        },
+        {
+          "month": "Apr",
+          "monthIndex": 4,
+          "avgPrice": 1724,
+          "seasonalFactor": 0.8644,
+          "records": 26556
+        },
+        {
+          "month": "May",
+          "monthIndex": 5,
+          "avgPrice": 1900,
+          "seasonalFactor": 0.9529,
+          "records": 28458
+        },
+        {
+          "month": "Jun",
+          "monthIndex": 6,
+          "avgPrice": 1765,
+          "seasonalFactor": 0.885,
+          "records": 27205
+        },
+        {
+          "month": "Jul",
+          "monthIndex": 7,
+          "avgPrice": 2211,
+          "seasonalFactor": 1.1086,
+          "records": 27276
+        },
+        {
+          "month": "Aug",
+          "monthIndex": 8,
+          "avgPrice": 2361,
+          "seasonalFactor": 1.1841,
+          "records": 27194
+        },
+        {
+          "month": "Sep",
+          "monthIndex": 9,
+          "avgPrice": 2294,
+          "seasonalFactor": 1.1506,
+          "records": 26878
+        },
+        {
+          "month": "Oct",
+          "monthIndex": 10,
+          "avgPrice": 2317,
+          "seasonalFactor": 1.162,
+          "records": 26905
+        },
+        {
+          "month": "Nov",
+          "monthIndex": 11,
+          "avgPrice": 2341,
+          "seasonalFactor": 1.1741,
+          "records": 25376
+        },
+        {
+          "month": "Dec",
+          "monthIndex": 12,
+          "avgPrice": 2134,
+          "seasonalFactor": 1.07,
+          "records": 27367
+        }
+      ],
+      "stateDifferentials": {
+        "Uttar Pradesh": {
+          "avgPrice": 1357,
+          "diffPercent": -31.9,
+          "sampleCount": 85744
+        },
+        "Haryana": {
+          "avgPrice": 1211,
+          "diffPercent": -39.3,
+          "sampleCount": 33640
+        },
+        "Meghalaya": {
+          "avgPrice": 2384,
+          "diffPercent": 19.6,
+          "sampleCount": 676
+        },
+        "Andhra Pradesh": {
+          "avgPrice": 2424,
+          "diffPercent": 21.6,
+          "sampleCount": 5047
+        },
+        "Himachal Pradesh": {
+          "avgPrice": 1757,
+          "diffPercent": -11.9,
+          "sampleCount": 11338
+        },
+        "Gujarat": {
+          "avgPrice": 1742,
+          "diffPercent": -12.6,
+          "sampleCount": 10275
+        },
+        "Assam": {
+          "avgPrice": 1435,
+          "diffPercent": -28,
+          "sampleCount": 1957
+        },
+        "Maharashtra": {
+          "avgPrice": 1846,
+          "diffPercent": -7.4,
+          "sampleCount": 13510
+        },
+        "Madhya Pradesh": {
+          "avgPrice": 1194,
+          "diffPercent": -40.1,
+          "sampleCount": 10076
+        },
+        "Karnataka": {
+          "avgPrice": 2232,
+          "diffPercent": 11.9,
+          "sampleCount": 5173
+        },
+        "Jammu & Kashmir": {
+          "avgPrice": 1614,
+          "diffPercent": -19.1,
+          "sampleCount": 2743
+        },
+        "Punjab": {
+          "avgPrice": 1119,
+          "diffPercent": -43.9,
+          "sampleCount": 24415
+        },
+        "Rajasthan": {
+          "avgPrice": 1359,
+          "diffPercent": -31.8,
+          "sampleCount": 13810
+        },
+        "Kerala": {
+          "avgPrice": 3728,
+          "diffPercent": 87,
+          "sampleCount": 18825
+        },
+        "Nagaland": {
+          "avgPrice": 3620,
+          "diffPercent": 81.5,
+          "sampleCount": 2018
+        },
+        "West Bengal": {
+          "avgPrice": 1721,
+          "diffPercent": -13.7,
+          "sampleCount": 28540
+        },
+        "Bihar": {
+          "avgPrice": 1908,
+          "diffPercent": -4.3,
+          "sampleCount": 6595
+        },
+        "Orissa": {
+          "avgPrice": 2355,
+          "diffPercent": 18.1,
+          "sampleCount": 11038
+        },
+        "Delhi": {
+          "avgPrice": 1428,
+          "diffPercent": -28.4,
+          "sampleCount": 1562
+        },
+        "Jammu and Kashmir": {
+          "avgPrice": 1814,
+          "diffPercent": -9,
+          "sampleCount": 477
+        },
+        "Chattisgarh": {
+          "avgPrice": 1952,
+          "diffPercent": -2.1,
+          "sampleCount": 1202
+        },
+        "Chandigarh": {
+          "avgPrice": 1218,
+          "diffPercent": -38.9,
+          "sampleCount": 470
+        },
+        "Chhattisgarh": {
+          "avgPrice": 2108,
+          "diffPercent": 5.7,
+          "sampleCount": 1057
+        },
+        "Manipur": {
+          "avgPrice": 3004,
+          "diffPercent": 50.7,
+          "sampleCount": 672
+        },
+        "Tamilnadu": {
+          "avgPrice": 4709,
+          "diffPercent": 136.2,
+          "sampleCount": 34574
+        }
+      },
+      "recentMomentumSlope": -5.95,
+      "historicalRecentSeries": [
+        1961,
+        1933,
+        2017,
+        2218,
+        1909,
+        1918,
+        1921,
+        1902,
+        1971,
+        2022,
+        2154,
+        1948,
+        1433,
+        2204
+      ]
+    },
+    "Onion": {
+      "commodity": "Onion",
+      "recordsTrained": 298032,
+      "baselinePrice": 2741,
+      "unit": "quintal",
+      "seasonalIndices": [
+        0.77,
+        0.8846,
+        0.8458,
+        0.6928,
+        0.6458,
+        0.5836,
+        0.9185,
+        1.0755,
+        1.2673,
+        1.3654,
+        1.6105,
+        1.2174
+      ],
+      "monthlyAverages": [
+        {
+          "month": "Jan",
+          "monthIndex": 1,
+          "avgPrice": 2111,
+          "seasonalFactor": 0.77,
+          "records": 12037
+        },
+        {
+          "month": "Feb",
+          "monthIndex": 2,
+          "avgPrice": 2425,
+          "seasonalFactor": 0.8846,
+          "records": 24992
+        },
+        {
+          "month": "Mar",
+          "monthIndex": 3,
+          "avgPrice": 2318,
+          "seasonalFactor": 0.8458,
+          "records": 28827
+        },
+        {
+          "month": "Apr",
+          "monthIndex": 4,
+          "avgPrice": 1899,
+          "seasonalFactor": 0.6928,
+          "records": 27841
+        },
+        {
+          "month": "May",
+          "monthIndex": 5,
+          "avgPrice": 1770,
+          "seasonalFactor": 0.6458,
+          "records": 31000
+        },
+        {
+          "month": "Jun",
+          "monthIndex": 6,
+          "avgPrice": 1600,
+          "seasonalFactor": 0.5836,
+          "records": 19265
+        },
+        {
+          "month": "Jul",
+          "monthIndex": 7,
+          "avgPrice": 2518,
+          "seasonalFactor": 0.9185,
+          "records": 26513
+        },
+        {
+          "month": "Aug",
+          "monthIndex": 8,
+          "avgPrice": 2948,
+          "seasonalFactor": 1.0755,
+          "records": 28700
+        },
+        {
+          "month": "Sep",
+          "monthIndex": 9,
+          "avgPrice": 3474,
+          "seasonalFactor": 1.2673,
+          "records": 28092
+        },
+        {
+          "month": "Oct",
+          "monthIndex": 10,
+          "avgPrice": 3743,
+          "seasonalFactor": 1.3654,
+          "records": 28559
+        },
+        {
+          "month": "Nov",
+          "monthIndex": 11,
+          "avgPrice": 4414,
+          "seasonalFactor": 1.6105,
+          "records": 26795
+        },
+        {
+          "month": "Dec",
+          "monthIndex": 12,
+          "avgPrice": 3337,
+          "seasonalFactor": 1.2174,
+          "records": 15411
+        }
+      ],
+      "stateDifferentials": {
+        "Rajasthan": {
+          "avgPrice": 2060,
+          "diffPercent": -24.8,
+          "sampleCount": 12213
+        },
+        "Uttar Pradesh": {
+          "avgPrice": 2215,
+          "diffPercent": -19.2,
+          "sampleCount": 70476
+        },
+        "Haryana": {
+          "avgPrice": 2193,
+          "diffPercent": -20,
+          "sampleCount": 26729
+        },
+        "Himachal Pradesh": {
+          "avgPrice": 2928,
+          "diffPercent": 6.8,
+          "sampleCount": 9617
+        },
+        "Kerala": {
+          "avgPrice": 4328,
+          "diffPercent": 57.9,
+          "sampleCount": 23998
+        },
+        "West Bengal": {
+          "avgPrice": 2968,
+          "diffPercent": 8.3,
+          "sampleCount": 19479
+        },
+        "Nagaland": {
+          "avgPrice": 5054,
+          "diffPercent": 84.4,
+          "sampleCount": 757
+        },
+        "Maharashtra": {
+          "avgPrice": 2101,
+          "diffPercent": -23.3,
+          "sampleCount": 26751
+        },
+        "Madhya Pradesh": {
+          "avgPrice": 1564,
+          "diffPercent": -42.9,
+          "sampleCount": 17493
+        },
+        "Orissa": {
+          "avgPrice": 3238,
+          "diffPercent": 18.1,
+          "sampleCount": 8137
+        },
+        "Gujarat": {
+          "avgPrice": 2028,
+          "diffPercent": -26,
+          "sampleCount": 8461
+        },
+        "Punjab": {
+          "avgPrice": 2423,
+          "diffPercent": -11.6,
+          "sampleCount": 18653
+        },
+        "Karnataka": {
+          "avgPrice": 2285,
+          "diffPercent": -16.6,
+          "sampleCount": 6330
+        },
+        "Delhi": {
+          "avgPrice": 2250,
+          "diffPercent": -17.9,
+          "sampleCount": 1575
+        },
+        "Jammu & Kashmir": {
+          "avgPrice": 3022,
+          "diffPercent": 10.3,
+          "sampleCount": 2364
+        },
+        "Assam": {
+          "avgPrice": 2327,
+          "diffPercent": -15.1,
+          "sampleCount": 1468
+        },
+        "Andhra Pradesh": {
+          "avgPrice": 2272,
+          "diffPercent": -17.1,
+          "sampleCount": 3879
+        },
+        "Jammu and Kashmir": {
+          "avgPrice": 3151,
+          "diffPercent": 15,
+          "sampleCount": 407
+        },
+        "Bihar": {
+          "avgPrice": 3313,
+          "diffPercent": 20.9,
+          "sampleCount": 5591
+        },
+        "Chhattisgarh": {
+          "avgPrice": 2722,
+          "diffPercent": -0.7,
+          "sampleCount": 938
+        },
+        "Chattisgarh": {
+          "avgPrice": 2467,
+          "diffPercent": -10,
+          "sampleCount": 984
+        },
+        "Chandigarh": {
+          "avgPrice": 2290,
+          "diffPercent": -16.5,
+          "sampleCount": 427
+        },
+        "Manipur": {
+          "avgPrice": 4904,
+          "diffPercent": 78.9,
+          "sampleCount": 583
+        },
+        "Tamilnadu": {
+          "avgPrice": 4725,
+          "diffPercent": 72.4,
+          "sampleCount": 30626
+        }
+      },
+      "recentMomentumSlope": 0.33,
+      "historicalRecentSeries": [
+        1764,
+        1725,
+        1750,
+        1911,
+        1735,
+        1718,
+        1746,
+        1707,
+        1761,
+        1861,
+        1945,
+        1750,
+        1499,
+        1893
+      ]
+    },
+    "Wheat": {
+      "commodity": "Wheat",
+      "recordsTrained": 76969,
+      "baselinePrice": 2427,
+      "unit": "quintal",
+      "seasonalIndices": [
+        1.0479,
+        1.0386,
+        1,
+        1,
+        1,
+        0.9387,
+        0.9468,
+        0.9856,
+        0.9934,
+        1.0201,
+        1.0556,
+        1.0406
+      ],
+      "monthlyAverages": [
+        {
+          "month": "Jan",
+          "monthIndex": 1,
+          "avgPrice": 2543,
+          "seasonalFactor": 1.0479,
+          "records": 7474
+        },
+        {
+          "month": "Feb",
+          "monthIndex": 2,
+          "avgPrice": 2521,
+          "seasonalFactor": 1.0386,
+          "records": 1622
+        },
+        {
+          "month": "Mar",
+          "monthIndex": 3,
+          "avgPrice": 2427,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Apr",
+          "monthIndex": 4,
+          "avgPrice": 2427,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "May",
+          "monthIndex": 5,
+          "avgPrice": 2427,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Jun",
+          "monthIndex": 6,
+          "avgPrice": 2278,
+          "seasonalFactor": 0.9387,
+          "records": 9906
+        },
+        {
+          "month": "Jul",
+          "monthIndex": 7,
+          "avgPrice": 2298,
+          "seasonalFactor": 0.9468,
+          "records": 11573
+        },
+        {
+          "month": "Aug",
+          "monthIndex": 8,
+          "avgPrice": 2392,
+          "seasonalFactor": 0.9856,
+          "records": 10724
+        },
+        {
+          "month": "Sep",
+          "monthIndex": 9,
+          "avgPrice": 2411,
+          "seasonalFactor": 0.9934,
+          "records": 8568
+        },
+        {
+          "month": "Oct",
+          "monthIndex": 10,
+          "avgPrice": 2476,
+          "seasonalFactor": 1.0201,
+          "records": 10093
+        },
+        {
+          "month": "Nov",
+          "monthIndex": 11,
+          "avgPrice": 2562,
+          "seasonalFactor": 1.0556,
+          "records": 8126
+        },
+        {
+          "month": "Dec",
+          "monthIndex": 12,
+          "avgPrice": 2526,
+          "seasonalFactor": 1.0406,
+          "records": 8883
+        }
+      ],
+      "stateDifferentials": {
+        "Maharashtra": {
+          "avgPrice": 2610,
+          "diffPercent": 7.5,
+          "sampleCount": 9080
+        },
+        "Rajasthan": {
+          "avgPrice": 2360,
+          "diffPercent": -2.8,
+          "sampleCount": 8447
+        },
+        "West Bengal": {
+          "avgPrice": 2597,
+          "diffPercent": 7,
+          "sampleCount": 2266
+        },
+        "Uttar Pradesh": {
+          "avgPrice": 2354,
+          "diffPercent": -3,
+          "sampleCount": 19981
+        },
+        "Gujarat": {
+          "avgPrice": 2516,
+          "diffPercent": 3.7,
+          "sampleCount": 7063
+        },
+        "Madhya Pradesh": {
+          "avgPrice": 2381,
+          "diffPercent": -1.9,
+          "sampleCount": 26656
+        },
+        "Himachal Pradesh": {
+          "avgPrice": 2278,
+          "diffPercent": -6.1,
+          "sampleCount": 764
+        },
+        "Chattisgarh": {
+          "avgPrice": 2134,
+          "diffPercent": -12.1,
+          "sampleCount": 358
+        },
+        "Karnataka": {
+          "avgPrice": 3194,
+          "diffPercent": 31.6,
+          "sampleCount": 1082
+        },
+        "Bihar": {
+          "avgPrice": 2431,
+          "diffPercent": 0.2,
+          "sampleCount": 170
+        },
+        "Delhi": {
+          "avgPrice": 2532,
+          "diffPercent": 4.3,
+          "sampleCount": 424
+        },
+        "Assam": {
+          "avgPrice": 2341,
+          "diffPercent": -3.5,
+          "sampleCount": 459
+        },
+        "Chhattisgarh": {
+          "avgPrice": 2331,
+          "diffPercent": -4,
+          "sampleCount": 181
+        }
+      },
+      "recentMomentumSlope": -4.69,
+      "historicalRecentSeries": [
+        2584,
+        2583,
+        2508,
+        2558,
+        2484,
+        2539,
+        2533,
+        2531,
+        2534,
+        2530,
+        2540,
+        2467,
+        2508,
+        2505
+      ]
+    },
+    "Tomato": {
+      "commodity": "Tomato",
+      "recordsTrained": 26621,
+      "baselinePrice": 4381,
+      "unit": "quintal",
+      "seasonalIndices": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.548,
+        1.6283,
+        1.4451,
+        0.4391,
+        0.3594,
+        0.4498,
+        1
+      ],
+      "monthlyAverages": [
+        {
+          "month": "Jan",
+          "monthIndex": 1,
+          "avgPrice": 4381,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Feb",
+          "monthIndex": 2,
+          "avgPrice": 4381,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Mar",
+          "monthIndex": 3,
+          "avgPrice": 4381,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Apr",
+          "monthIndex": 4,
+          "avgPrice": 4381,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "May",
+          "monthIndex": 5,
+          "avgPrice": 4381,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Jun",
+          "monthIndex": 6,
+          "avgPrice": 2401,
+          "seasonalFactor": 0.548,
+          "records": 10459
+        },
+        {
+          "month": "Jul",
+          "monthIndex": 7,
+          "avgPrice": 7134,
+          "seasonalFactor": 1.6283,
+          "records": 9980
+        },
+        {
+          "month": "Aug",
+          "monthIndex": 8,
+          "avgPrice": 6331,
+          "seasonalFactor": 1.4451,
+          "records": 2060
+        },
+        {
+          "month": "Sep",
+          "monthIndex": 9,
+          "avgPrice": 1924,
+          "seasonalFactor": 0.4391,
+          "records": 1846
+        },
+        {
+          "month": "Oct",
+          "monthIndex": 10,
+          "avgPrice": 1575,
+          "seasonalFactor": 0.3594,
+          "records": 1901
+        },
+        {
+          "month": "Nov",
+          "monthIndex": 11,
+          "avgPrice": 1971,
+          "seasonalFactor": 0.4498,
+          "records": 375
+        },
+        {
+          "month": "Dec",
+          "monthIndex": 12,
+          "avgPrice": 4381,
+          "seasonalFactor": 1,
+          "records": 0
+        }
+      ],
+      "stateDifferentials": {
+        "Maharashtra": {
+          "avgPrice": 4872,
+          "diffPercent": 11.2,
+          "sampleCount": 1968
+        },
+        "Haryana": {
+          "avgPrice": 3910,
+          "diffPercent": -10.8,
+          "sampleCount": 2846
+        },
+        "Himachal Pradesh": {
+          "avgPrice": 4606,
+          "diffPercent": 5.1,
+          "sampleCount": 1040
+        },
+        "Uttar Pradesh": {
+          "avgPrice": 3725,
+          "diffPercent": -15,
+          "sampleCount": 7695
+        },
+        "Kerala": {
+          "avgPrice": 6559,
+          "diffPercent": 49.7,
+          "sampleCount": 1850
+        },
+        "Orissa": {
+          "avgPrice": 6609,
+          "diffPercent": 50.9,
+          "sampleCount": 1397
+        },
+        "Karnataka": {
+          "avgPrice": 4651,
+          "diffPercent": 6.2,
+          "sampleCount": 1413
+        },
+        "West Bengal": {
+          "avgPrice": 6143,
+          "diffPercent": 40.2,
+          "sampleCount": 1509
+        },
+        "Punjab": {
+          "avgPrice": 3066,
+          "diffPercent": -30,
+          "sampleCount": 1722
+        },
+        "Andhra Pradesh": {
+          "avgPrice": 4348,
+          "diffPercent": -0.8,
+          "sampleCount": 562
+        },
+        "Rajasthan": {
+          "avgPrice": 3428,
+          "diffPercent": -21.8,
+          "sampleCount": 1260
+        },
+        "Gujarat": {
+          "avgPrice": 5091,
+          "diffPercent": 16.2,
+          "sampleCount": 805
+        },
+        "Madhya Pradesh": {
+          "avgPrice": 2838,
+          "diffPercent": -35.2,
+          "sampleCount": 1655
+        },
+        "Assam": {
+          "avgPrice": 4519,
+          "diffPercent": 3.1,
+          "sampleCount": 119
+        },
+        "Delhi": {
+          "avgPrice": 4106,
+          "diffPercent": -6.3,
+          "sampleCount": 134
+        },
+        "Jammu & Kashmir": {
+          "avgPrice": 5749,
+          "diffPercent": 31.2,
+          "sampleCount": 192
+        },
+        "Chhattisgarh": {
+          "avgPrice": 3061,
+          "diffPercent": -30.1,
+          "sampleCount": 74
+        },
+        "Chattisgarh": {
+          "avgPrice": 3445,
+          "diffPercent": -21.4,
+          "sampleCount": 59
+        },
+        "Chandigarh": {
+          "avgPrice": 3819,
+          "diffPercent": -12.8,
+          "sampleCount": 52
+        },
+        "Nagaland": {
+          "avgPrice": 6887,
+          "diffPercent": 57.2,
+          "sampleCount": 156
+        },
+        "Meghalaya": {
+          "avgPrice": 5920,
+          "diffPercent": 35.1,
+          "sampleCount": 65
+        }
+      },
+      "recentMomentumSlope": 24.36,
+      "historicalRecentSeries": [
+        1724,
+        1600,
+        1840,
+        1677,
+        1948,
+        1841,
+        2004,
+        1860,
+        1978,
+        1905,
+        1966,
+        1947,
+        1918,
+        2074
+      ]
+    },
+    "Rice": {
+      "commodity": "Rice",
+      "recordsTrained": 7782,
+      "baselinePrice": 3583,
+      "unit": "quintal",
+      "seasonalIndices": [
+        1,
+        1,
+        1,
+        1.0064,
+        0.997,
+        0.99,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "monthlyAverages": [
+        {
+          "month": "Jan",
+          "monthIndex": 1,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Feb",
+          "monthIndex": 2,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Mar",
+          "monthIndex": 3,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Apr",
+          "monthIndex": 4,
+          "avgPrice": 3606,
+          "seasonalFactor": 1.0064,
+          "records": 3038
+        },
+        {
+          "month": "May",
+          "monthIndex": 5,
+          "avgPrice": 3572,
+          "seasonalFactor": 0.997,
+          "records": 3984
+        },
+        {
+          "month": "Jun",
+          "monthIndex": 6,
+          "avgPrice": 3547,
+          "seasonalFactor": 0.99,
+          "records": 760
+        },
+        {
+          "month": "Jul",
+          "monthIndex": 7,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Aug",
+          "monthIndex": 8,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Sep",
+          "monthIndex": 9,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Oct",
+          "monthIndex": 10,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Nov",
+          "monthIndex": 11,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        },
+        {
+          "month": "Dec",
+          "monthIndex": 12,
+          "avgPrice": 3583,
+          "seasonalFactor": 1,
+          "records": 0
+        }
+      ],
+      "stateDifferentials": {
+        "West Bengal": {
+          "avgPrice": 4003,
+          "diffPercent": 11.7,
+          "sampleCount": 2133
+        },
+        "Uttar Pradesh": {
+          "avgPrice": 3229,
+          "diffPercent": -9.9,
+          "sampleCount": 4196
+        },
+        "Himachal Pradesh": {
+          "avgPrice": 3242,
+          "diffPercent": -9.5,
+          "sampleCount": 78
+        },
+        "Maharashtra": {
+          "avgPrice": 4026,
+          "diffPercent": 12.4,
+          "sampleCount": 491
+        },
+        "Andhra Pradesh": {
+          "avgPrice": 4608,
+          "diffPercent": 28.6,
+          "sampleCount": 106
+        },
+        "Rajasthan": {
+          "avgPrice": 3127,
+          "diffPercent": -12.7,
+          "sampleCount": 55
+        },
+        "Manipur": {
+          "avgPrice": 5247,
+          "diffPercent": 46.4,
+          "sampleCount": 62
+        },
+        "Kerala": {
+          "avgPrice": 4741,
+          "diffPercent": 32.3,
+          "sampleCount": 76
+        },
+        "Assam": {
+          "avgPrice": 3162,
+          "diffPercent": -11.7,
+          "sampleCount": 96
+        },
+        "Karnataka": {
+          "avgPrice": 3657,
+          "diffPercent": 2.1,
+          "sampleCount": 355
+        },
+        "Orissa": {
+          "avgPrice": 3838,
+          "diffPercent": 7.1,
+          "sampleCount": 60
+        }
+      },
+      "recentMomentumSlope": 0.84,
+      "historicalRecentSeries": [
+        3511,
+        3601,
+        3540,
+        3600,
+        3535,
+        3584,
+        3569,
+        3543,
+        3519,
+        3470,
+        3513,
+        3518,
+        3579,
+        3663
+      ]
+    }
+  }
+}

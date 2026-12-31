@@ -1,0 +1,616 @@
+import React, { useEffect, useState } from 'react';
+import { 
+  LineChart, 
+  TrendingUp, 
+  TrendingDown, 
+  Minus, 
+  Sparkles, 
+  ShieldAlert, 
+  CheckCircle2, 
+  HelpCircle,
+  ChevronRight,
+  Info,
+  Database,
+  Layers
+} from 'lucide-react';
+import { priceIntelligenceService } from '../../services/priceIntelligenceService';
+import { formatPrice } from '../../utils/formatters';
+import { LoadingSpinner } from '../../components/LoadingSpinner';
+import { useAuth } from '../../context/AuthContext';
+
+export const PriceIntelligence = () => {
+  const { t, translateCrop } = useAuth();
+  const [predictions, setPredictions] = useState([]);
+  const [selectedCrop, setSelectedCrop] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [hoveredPoint, setHoveredPoint] = useState(null);
+  const [showDatasetInfo, setShowDatasetInfo] = useState(false);
+
+  useEffect(() => {
+    priceIntelligenceService.getPredictions()
+      .then(res => {
+        setPredictions(res);
+        if (res && res.length > 0) {
+          setSelectedCrop(res[0]);
+        }
+      })
+      .catch(err => console.error("Error loading predictions", err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return <LoadingSpinner text="Computing AI Price Forecast Models..." />;
+  }
+
+  // Generate smooth cubic Bézier curve paths for modern financial chart
+  const getChartCoordinates = (dataPoints, width = 500, height = 190) => {
+    if (!dataPoints || dataPoints.length < 2) return [];
+    const min = Math.min(...dataPoints);
+    const max = Math.max(...dataPoints);
+    const range = max - min || 1;
+    const paddingX = 28;
+    const paddingTop = 30;
+    const paddingBottom = 34;
+    const innerWidth = width - paddingX * 2;
+    const innerHeight = height - paddingTop - paddingBottom;
+
+    return dataPoints.map((val, idx) => {
+      const x = paddingX + (idx / (dataPoints.length - 1)) * innerWidth;
+      const y = height - paddingBottom - ((val - min) / range) * innerHeight;
+      return { x, y, val, idx };
+    });
+  };
+
+  const getSmoothLinePath = (coords) => {
+    if (!coords || coords.length < 2) return "";
+    let path = `M ${coords[0].x.toFixed(1)},${coords[0].y.toFixed(1)}`;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const p0 = coords[i === 0 ? 0 : i - 1];
+      const p1 = coords[i];
+      const p2 = coords[i + 1];
+      const p3 = coords[i + 2] || p2;
+      const cp1x = p1.x + (p2.x - p0.x) / 5;
+      const cp1y = p1.y + (p2.y - p0.y) / 5;
+      const cp2x = p2.x - (p3.x - p1.x) / 5;
+      const cp2y = p2.y - (p3.y - p1.y) / 5;
+      path += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    }
+    return path;
+  };
+
+  const getSmoothAreaPath = (coords, height = 190) => {
+    if (!coords || coords.length < 2) return "";
+    const linePath = getSmoothLinePath(coords);
+    const baselineY = height - 16;
+    return `${linePath} L ${coords[coords.length - 1].x.toFixed(1)},${baselineY} L ${coords[0].x.toFixed(1)},${baselineY} Z`;
+  };
+
+  const getRecommendationBadge = (rec) => {
+    switch (rec) {
+      case 'SELL NOW':
+        return (
+          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-green-100 text-green-800 border border-green-300 font-extrabold text-sm shadow-xs">
+            <span className="w-2.5 h-2.5 rounded-full bg-green-600 animate-ping" />
+            <span>{t('recSellNow', 'SELL NOW')}</span>
+          </div>
+        );
+      case 'WAIT':
+      case 'WAIT TO SELL':
+        return (
+          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-sm shadow-xs">
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-600 animate-ping" />
+            <span>{t('recHold', 'WAIT & HOLD')}</span>
+          </div>
+        );
+      default:
+        return (
+          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 text-gray-800 border border-gray-300 font-extrabold text-sm shadow-xs">
+            <span className="w-2.5 h-2.5 rounded-full bg-gray-500" />
+            <span>{t('trendStable', 'STABLE')}</span>
+          </div>
+        );
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div>
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800 border border-green-200 mb-2">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Predictive Price Engine • 7-Day Trend Analysis</span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+          {t('priceAiTitle', 'Price Intelligence — AI Sell Recommendations')}
+        </h1>
+        <p className="text-sm text-gray-500 mt-0.5">
+          {t('priceAiSubtitle', 'Actionable market timing advisories generated by arrival volume analysis, rainfall shifts, and wholesale price momentum.')}
+        </p>
+      </div>
+
+      {/* Two-Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: Crop Selector List (4 Cols) */}
+        <div className="lg:col-span-4 space-y-3">
+          <h2 className="text-sm font-bold text-gray-700 uppercase tracking-wider px-1">
+            Monitored Crops ({predictions.length})
+          </h2>
+
+          {predictions.map((p) => {
+            const isSelected = selectedCrop?.crop === p.crop;
+            return (
+              <div
+                key={p.crop}
+                onClick={() => setSelectedCrop(p)}
+                className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                  isSelected
+                    ? 'border-green-600 bg-green-50/50 shadow-md shadow-green-600/5 ring-1 ring-green-600'
+                    : 'border-gray-200/80 bg-white hover:border-gray-300'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-bold text-gray-900 text-base">{translateCrop(p.crop)}</h3>
+                    <span className="text-xs text-gray-500 font-medium">({p.variety})</span>
+                  </div>
+                  <p className="text-sm font-extrabold text-green-700 mt-1">
+                    {formatPrice(p.currentPrice)} <span className="text-xs text-gray-400 font-normal">/{p.unit}</span>
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className={`px-2 py-0.5 rounded-md text-xs font-bold ${
+                    p.recommendation === 'SELL NOW'
+                      ? 'bg-green-100 text-green-800'
+                      : p.recommendation === 'WAIT'
+                      ? 'bg-amber-100 text-amber-800'
+                      : 'bg-gray-100 text-gray-700'
+                  }`}>
+                    {p.recommendation}
+                  </span>
+                  <ChevronRight className={`w-4 h-4 ${isSelected ? 'text-green-600' : 'text-gray-300'}`} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Right Column: Prediction Detail Panel (8 Cols) */}
+        <div className="lg:col-span-8 bg-white rounded-2xl border border-gray-200/80 shadow-xs p-6 space-y-6">
+          {selectedCrop ? (
+            <>
+              {/* Top Header & Recommendation */}
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-5 border-b border-gray-100 gap-4">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-2xl font-black text-gray-900">{translateCrop(selectedCrop.crop)}</h2>
+                    <span className="text-sm px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 font-medium">
+                      {selectedCrop.variety}
+                    </span>
+                  </div>
+                  <p className="text-2xl font-black text-green-700 mt-1">
+                    {formatPrice(selectedCrop.currentPrice)}{' '}
+                    <span className="text-sm font-medium text-gray-400">per {selectedCrop.unit} (modal spot rate)</span>
+                  </p>
+                </div>
+
+                {getRecommendationBadge(selectedCrop.recommendation)}
+              </div>
+
+              {/* Stat Chips: Trend Probability, Confidence, and Trained Dataset Depth */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-100">
+                  <span className="text-xs text-gray-500 font-medium">Projected Trajectory</span>
+                  <div className="flex items-center gap-1.5 mt-1">
+                    <span className="text-xl font-bold text-gray-900">{selectedCrop.trendSymbol}</span>
+                    <span className="text-sm font-semibold capitalize text-gray-800">{selectedCrop.trend}ward Trend</span>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-100">
+                  <span className="text-xs text-gray-500 font-medium">Movement Probability</span>
+                  <div className="flex items-center gap-1 mt-1">
+                    <span className="text-xl font-extrabold text-green-700">{selectedCrop.probability}%</span>
+                    <span className="text-xs text-gray-500">likelihood</span>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-100">
+                  <span className="text-xs text-gray-500 font-medium">Confidence Score</span>
+                  <div className="flex items-center gap-1 mt-1">
+                    <span className="text-xl font-extrabold text-blue-700">{selectedCrop.confidence}%</span>
+                    <span className="text-xs text-gray-500">certainty</span>
+                  </div>
+                </div>
+
+                {/* Trained Historical Data Chip with Provenance Popover */}
+                <div 
+                  className="p-3.5 rounded-xl bg-purple-50/50 border border-purple-100 hover:border-purple-300 hover:shadow-xs transition-all cursor-pointer relative group select-none"
+                  onMouseEnter={() => setShowDatasetInfo(true)}
+                  onMouseLeave={() => setShowDatasetInfo(false)}
+                  onClick={() => setShowDatasetInfo(!showDatasetInfo)}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-purple-900 font-semibold flex items-center gap-1">
+                      Trained Historical Data
+                    </span>
+                    <Info className="w-3.5 h-3.5 text-purple-600 group-hover:text-purple-800 transition-colors" />
+                  </div>
+                  <div className="flex items-center gap-1 mt-1">
+                    <span className="text-lg font-black text-purple-700">
+                      {selectedCrop.recordsTrained ? selectedCrop.recordsTrained.toLocaleString() : "737,393"}
+                    </span>
+                    <span className="text-[10px] text-gray-500">records</span>
+                  </div>
+                  <div className="text-[10px] text-purple-600 font-semibold mt-0.5 flex items-center gap-1">
+                    <span>Dataset Provenance</span>
+                    <span className="text-[9px] bg-purple-200/80 text-purple-800 px-1 py-0.2 rounded font-bold">Pop ↗</span>
+                  </div>
+
+                  {/* Popover on hover/click */}
+                  {showDatasetInfo && (
+                    <div 
+                      className="absolute right-0 sm:-right-4 top-full mt-2 z-50 w-72 sm:w-80 p-4 bg-gray-900/95 text-white backdrop-blur-md rounded-2xl shadow-2xl border border-purple-500/40 text-left space-y-2.5 animate-in fade-in duration-150"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="flex items-center justify-between pb-2 border-b border-gray-800">
+                        <div className="flex items-center gap-1.5">
+                          <Database className="w-4 h-4 text-purple-400" />
+                          <span className="text-xs font-black text-white uppercase tracking-wider">
+                            ML Model Provenance
+                          </span>
+                        </div>
+                        <span className="text-[10px] bg-purple-900/90 text-purple-300 px-2 py-0.5 rounded-full font-bold border border-purple-700/60">
+                          Verified Dataset
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="text-gray-400">Total APMC Dataset:</span>
+                          <span className="font-bold text-purple-300 font-mono">737,393 records</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-gray-400">{selectedCrop.crop} Sub-dataset:</span>
+                          <span className="font-bold text-white font-mono">
+                            {selectedCrop.recordsTrained ? selectedCrop.recordsTrained.toLocaleString() : "75,000+"} records
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-gray-400">Mandis & Coverage:</span>
+                          <span className="font-bold text-gray-200">1,146 Mandis across 24 States</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-gray-400">Prediction Engine:</span>
+                          <span className="font-bold text-gray-200">Multivariate Seasonality + Momentum</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-gray-400">Anchor Benchmark:</span>
+                          <span className="font-bold text-emerald-400">Live Agmarknet / APMC modal</span>
+                        </div>
+                      </div>
+
+                      <p className="text-[10px] text-gray-400 pt-2 border-t border-gray-800 leading-relaxed">
+                        Prices projected for next 5 days combine seasonal indices from multi-year mandi trading history with daily price momentum.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 5-Day Future Price Trend Chart - Modernized Continuous Curve without cluttering static dots */}
+              <div className="p-5 rounded-3xl bg-gradient-to-b from-gray-50/90 via-white to-gray-50/40 border border-gray-200/80 shadow-xs space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-xs font-black text-gray-800 uppercase tracking-wider">
+                        5-Day Future Price Trajectory (₹ / quintal)
+                      </h3>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        AI Forecast
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
+                      Smooth forward spline anchored on today's spot rate • Glide cursor anywhere on graph to inspect rates
+                    </p>
+                  </div>
+
+                  {/* Summary Metric Pill */}
+                  {selectedCrop.forecastNext5Days && selectedCrop.forecastNext5Days.length > 0 && (
+                    <div className="flex items-center gap-2 self-start sm:self-auto bg-white px-3 py-1.5 rounded-xl border border-gray-200/90 shadow-2xs">
+                      <span className="text-[10px] uppercase font-bold text-gray-400">5-Day Outlook:</span>
+                      <span className={`text-xs font-black flex items-center gap-1 ${
+                        selectedCrop.expectedChangePercent >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                      }`}>
+                        {selectedCrop.expectedChangePercent >= 0 ? '▲ +' : '▼ '}
+                        {selectedCrop.expectedChangePercent}%
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* SVG Graph Container */}
+                {(() => {
+                  const chartCoords = getChartCoordinates(selectedCrop.sparklineData, 500, 190);
+                  const smoothLine = getSmoothLinePath(chartCoords);
+                  const smoothArea = getSmoothAreaPath(chartCoords, 190);
+                  const minPrice = Math.min(...(selectedCrop.sparklineData || [0]));
+                  const maxPrice = Math.max(...(selectedCrop.sparklineData || [1]));
+                  const midPrice = Math.round((minPrice + maxPrice) / 2);
+
+                  return (
+                    <div 
+                      className="w-full h-52 relative select-none"
+                      onMouseLeave={() => setHoveredPoint(null)}
+                    >
+                      {/* Floating Modern Glass Tooltip */}
+                      {hoveredPoint && (
+                        <div
+                          className="absolute z-30 pointer-events-none transition-all duration-100 ease-out"
+                          style={{
+                            left: `${(hoveredPoint.x / 500) * 100}%`,
+                            top: `${Math.max(4, (hoveredPoint.y / 190) * 100 - 18)}%`,
+                            transform: 'translate(-50%, -100%)'
+                          }}
+                        >
+                          <div className="bg-slate-900/95 text-white rounded-2xl shadow-2xl px-3.5 py-2.5 border border-slate-700/70 backdrop-blur-md whitespace-nowrap flex flex-col items-center gap-1 animate-in fade-in zoom-in-95 duration-150">
+                            <div className="text-[10px] text-slate-300 font-bold uppercase tracking-wider flex items-center gap-1.5">
+                              <span className="px-1.5 py-0.2 rounded bg-slate-800 text-emerald-400 font-bold">{hoveredPoint.label}</span>
+                              {hoveredPoint.date && <span className="text-slate-400">• {hoveredPoint.date}</span>}
+                            </div>
+                            <div className="text-base font-black text-white flex items-center gap-1.5">
+                              <span>₹{hoveredPoint.val.toLocaleString()}</span>
+                              <span className="text-[11px] text-emerald-400 font-semibold font-mono">
+                                (₹{(hoveredPoint.val / 100).toFixed(1)}/kg)
+                              </span>
+                            </div>
+                            {hoveredPoint.idx > 0 ? (
+                              <div className={`text-[10px] font-extrabold flex items-center gap-1 ${
+                                hoveredPoint.diffFromToday >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                              }`}>
+                                <span>{hoveredPoint.diffFromToday >= 0 ? '▲ +' : '▼ '}₹{Math.abs(hoveredPoint.diffFromToday)}</span>
+                                <span>({hoveredPoint.diffFromToday >= 0 ? '+' : ''}{hoveredPoint.diffPercent}%) vs Today</span>
+                              </div>
+                            ) : (
+                              <div className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                <span>Live Mandi Spot Rate</span>
+                              </div>
+                            )}
+                            {/* Downward pointer */}
+                            <div className="w-2.5 h-2.5 bg-slate-900/95 rotate-45 border-r border-b border-slate-700/70 -mb-2 mt-0.5" />
+                          </div>
+                        </div>
+                      )}
+
+                      <svg className="w-full h-full overflow-visible" viewBox="0 0 500 190" preserveAspectRatio="none">
+                        <defs>
+                          {/* Smooth vertical gradient area fill */}
+                          <linearGradient id="modernAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#059669" stopOpacity="0.25" />
+                            <stop offset="50%" stopColor="#10b981" stopOpacity="0.10" />
+                            <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+                          </linearGradient>
+
+                          {/* Line stroke gradient */}
+                          <linearGradient id="modernLineGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stopColor="#059669" />
+                            <stop offset="50%" stopColor="#10b981" />
+                            <stop offset="100%" stopColor="#047857" />
+                          </linearGradient>
+
+                          {/* Tracking beam gradient */}
+                          <linearGradient id="verticalBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#10b981" stopOpacity="0.7" />
+                            <stop offset="60%" stopColor="#10b981" stopOpacity="0.25" />
+                            <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+                          </linearGradient>
+
+                          {/* Ambient glow filter for curve */}
+                          <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="2" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                          </filter>
+                        </defs>
+
+                        {/* Subtle Horizontal Reference Gridlines */}
+                        <line x1="24" y1="38" x2="476" y2="38" stroke="#f1f5f9" strokeWidth="1" strokeDasharray="4 4" />
+                        <text x="495" y="42" textAnchor="end" className="text-[9px] fill-gray-300 font-mono">₹{maxPrice}</text>
+                        
+                        <line x1="24" y1="94" x2="476" y2="94" stroke="#f1f5f9" strokeWidth="1" strokeDasharray="4 4" />
+                        <text x="495" y="98" textAnchor="end" className="text-[9px] fill-gray-300 font-mono">₹{midPrice}</text>
+
+                        <line x1="24" y1="150" x2="476" y2="150" stroke="#f1f5f9" strokeWidth="1" strokeDasharray="4 4" />
+                        <text x="495" y="154" textAnchor="end" className="text-[9px] fill-gray-300 font-mono">₹{minPrice}</text>
+
+                        {/* Smooth Area fill */}
+                        {smoothArea && (
+                          <path
+                            d={smoothArea}
+                            fill="url(#modernAreaGrad)"
+                          />
+                        )}
+
+                        {/* Smooth Bezier Line path with soft glow filter */}
+                        {smoothLine && (
+                          <path
+                            d={smoothLine}
+                            fill="none"
+                            stroke="url(#modernLineGrad)"
+                            strokeWidth="3.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            filter="url(#softGlow)"
+                          />
+                        )}
+
+                        {/* Tracking vertical guideline when user is hovering */}
+                        {hoveredPoint && (
+                          <line
+                            x1={hoveredPoint.x}
+                            y1="20"
+                            x2={hoveredPoint.x}
+                            y2="174"
+                            stroke="url(#verticalBeamGrad)"
+                            strokeWidth="1.5"
+                            strokeDasharray="4 3"
+                          />
+                        )}
+
+                        {/* ONLY ONE ACTIVE MAGNETIC INDICATOR DOT ON HOVER - NO STATIC DOTS! */}
+                        {hoveredPoint && (
+                          <g>
+                            {/* Outer ambient glow */}
+                            <circle cx={hoveredPoint.x} cy={hoveredPoint.y} r="13" fill="#10b981" fillOpacity="0.2" className="animate-pulse" />
+                            {/* Crisp outer ring */}
+                            <circle cx={hoveredPoint.x} cy={hoveredPoint.y} r="7" fill="#ffffff" stroke="#059669" strokeWidth="2.5" />
+                            {/* Central core */}
+                            <circle cx={hoveredPoint.x} cy={hoveredPoint.y} r="3" fill="#059669" />
+                          </g>
+                        )}
+
+                        {/* Full-height vertical hit columns for effortless mouse interaction across chart */}
+                        {chartCoords.map((coord, idx) => {
+                          const colWidth = 500 / chartCoords.length;
+                          const colX = idx * colWidth;
+                          const label = selectedCrop.sparklineLabels?.[idx] || (idx === 0 ? "Today" : `Day +${idx}`);
+                          const futureItem = idx > 0 ? selectedCrop.forecastNext5Days?.[idx - 1] : null;
+                          const date = idx === 0 ? "Today" : futureItem?.date || "";
+                          const diffFromToday = idx === 0 ? 0 : (futureItem?.diffFromToday ?? (coord.val - selectedCrop.sparklineData[0]));
+                          const diffPercent = idx === 0 ? 0 : (futureItem?.diffPercent ?? parseFloat((((coord.val - selectedCrop.sparklineData[0]) / selectedCrop.sparklineData[0]) * 100).toFixed(1)));
+
+                          const pointInfo = { idx, val: coord.val, x: coord.x, y: coord.y, label, date, diffFromToday, diffPercent };
+
+                          return (
+                            <rect
+                              key={idx}
+                              x={colX}
+                              y="0"
+                              width={colWidth}
+                              height="190"
+                              fill="transparent"
+                              className="cursor-crosshair"
+                              onMouseEnter={() => setHoveredPoint(pointInfo)}
+                              onTouchStart={() => setHoveredPoint(pointInfo)}
+                            />
+                          );
+                        })}
+                      </svg>
+                    </div>
+                  );
+                })()}
+
+                {/* 6 Labels (Today + 5 Future Days) */}
+                <div className="flex justify-between text-xs text-gray-600 font-semibold px-4 pt-2 border-t border-gray-100">
+                  {selectedCrop.sparklineLabels?.map((lbl, i) => (
+                    <div 
+                      key={i} 
+                      className={`text-center cursor-pointer transition-colors ${
+                        hoveredPoint?.idx === i ? 'text-emerald-700 font-black scale-105' : 'text-gray-500 hover:text-gray-800'
+                      }`}
+                      onMouseEnter={() => {
+                        if (selectedCrop.sparklineData) {
+                          const coords = getChartCoordinates(selectedCrop.sparklineData, 500, 190);
+                          const coord = coords[i];
+                          if (coord) {
+                            const futureItem = i > 0 ? selectedCrop.forecastNext5Days?.[i - 1] : null;
+                            const date = i === 0 ? "Today" : futureItem?.date || "";
+                            const diffFromToday = i === 0 ? 0 : (futureItem?.diffFromToday ?? (coord.val - selectedCrop.sparklineData[0]));
+                            const diffPercent = i === 0 ? 0 : (futureItem?.diffPercent ?? parseFloat((((coord.val - selectedCrop.sparklineData[0]) / selectedCrop.sparklineData[0]) * 100).toFixed(1)));
+                            setHoveredPoint({ idx: i, val: coord.val, x: coord.x, y: coord.y, label: lbl, date, diffFromToday, diffPercent });
+                          }
+                        }
+                      }}
+                      onMouseLeave={() => setHoveredPoint(null)}
+                    >
+                      <span className={i === 0 ? "text-emerald-700 font-extrabold" : "text-gray-600"}>
+                        {lbl}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 5-Day Forward Daily Cards */}
+                {selectedCrop.forecastNext5Days && selectedCrop.forecastNext5Days.length > 0 && (
+                  <div className="pt-2 border-t border-gray-100">
+                    <h4 className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">
+                      Upcoming 5-Day Projected Rates
+                    </h4>
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                      {selectedCrop.forecastNext5Days.map((d, i) => {
+                        const isUp = d.diffFromToday > 0;
+                        const isDown = d.diffFromToday < 0;
+                        const isCardHovered = hoveredPoint?.idx === i + 1;
+
+                        return (
+                          <div 
+                            key={i} 
+                            className={`p-2.5 rounded-xl border text-center transition-all cursor-pointer ${
+                              isCardHovered 
+                                ? 'bg-green-50 border-green-400 shadow-sm ring-1 ring-green-400' 
+                                : 'bg-gray-50/80 border-gray-200/70 hover:border-gray-300'
+                            }`}
+                            onMouseEnter={() => {
+                              if (selectedCrop.sparklineData) {
+                                const coords = getChartCoordinates(selectedCrop.sparklineData, 500, 190);
+                                const coord = coords[i + 1];
+                                if (coord) {
+                                  setHoveredPoint({ 
+                                    idx: i + 1, 
+                                    val: d.predictedPrice, 
+                                    x: coord.x, 
+                                    y: coord.y, 
+                                    label: d.label, 
+                                    date: d.date, 
+                                    diffFromToday: d.diffFromToday, 
+                                    diffPercent: d.diffPercent 
+                                  });
+                                }
+                              }
+                            }}
+                            onMouseLeave={() => setHoveredPoint(null)}
+                          >
+                            <div className="text-[10px] text-gray-400 font-bold uppercase">{d.label}</div>
+                            <div className="text-[10px] text-gray-500 font-medium truncate">{d.date || `Day +${d.dayOffset}`}</div>
+                            <div className="font-extrabold text-gray-900 text-sm mt-1">₹{d.predictedPrice.toLocaleString()}</div>
+                            <div className="text-[10px] font-semibold text-gray-400">≈ ₹{(d.predictedPrice / 100).toFixed(1)}/kg</div>
+                            <div className={`text-[10px] font-bold mt-1 ${
+                              isUp ? 'text-green-700' : isDown ? 'text-red-600' : 'text-gray-500'
+                            }`}>
+                              {isUp ? '▲ +' : isDown ? '▼ ' : '— '}
+                              ₹{Math.abs(d.diffFromToday)} ({isUp ? '+' : ''}{d.diffPercent}%)
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 3 Signal Bullet Points */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-bold text-gray-900">Key AI Analysis Signals</h3>
+                <div className="space-y-2">
+                  {selectedCrop.signals?.map((signal, idx) => (
+                    <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-gray-50 text-xs text-gray-700 font-medium border border-gray-100">
+                      <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
+                      <span>{signal}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Disclaimer */}
+              <p className="text-[11px] text-gray-400 italic pt-2 border-t border-gray-100">
+                AI recommendation is decision support only — not a guaranteed price forecast. Weather anomalies and policy changes may impact market rates.
+              </p>
+            </>
+          ) : (
+            <div className="p-12 text-center text-gray-400">Select a crop to view intelligence forecast.</div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -1,0 +1,17 @@
+{
+  "name": "kisan-setu-backend",
+  "version": "1.0.0",
+  "description": "Backend mock API server for Kisan Setu",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "train-ml": "node ml/train_price_model.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
